@@ -1,13 +1,11 @@
 import os
 import platform
 
-from google.api_core.exceptions import ResourceExhausted
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain.chat_models import init_chat_model
 from pypdf import PdfReader
 from rich.panel import Panel
 from rich.console import Console
-from rich.text import Text
 import pyfiglet
 from yaspin import yaspin
 import inquirer
