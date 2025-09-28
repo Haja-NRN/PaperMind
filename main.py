@@ -126,10 +126,12 @@ def prompt(user_input: str,model) -> str:
         SystemMessage(content=my_context),
         HumanMessage(content=user_input),
     ]
-
-    response = model.invoke(messages).content
-    my_context += response  # on enrichit la mémoire
-    return response
+    try:
+        response = model.invoke(messages).content
+        my_context += response  # on enrichit la mémoire
+        return response
+    except Exception as e:
+        return f"❌ Erreur lors de la génération de la réponse : {e}"
 
 
 # === Programme principal ===
